@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ArtGallery</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">ArtGallery.</a>
+  <div class="header-search">
+    <input id="header-search-input" placeholder="Search artworks…">
+    <button id="search-btn">🔍</button>
+  </div>
+  <nav class="header-nav" id="header-nav"></nav>
+</header>
+
+<div class="page-layout">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Mood today</div>
+      <button class="mood-card" data-mood="romantic">🌙 Romantic night</button>
+      <button class="mood-card" data-mood="autumn">🍂 Autumn sadness</button>
+      <button class="mood-card" data-mood="magic">✨ Magic &amp; secrets</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Categories</div>
+      <div class="sidebar-item" data-cat="family"     onclick="_activeCategory='family';    _activeTag=''; loadGallery('','family')">👨‍👩‍👧 Family</div>
+      <div class="sidebar-item" data-cat="friendship" onclick="_activeCategory='friendship'; _activeTag=''; loadGallery('','friendship')">🤝 Friendship</div>
+      <div class="sidebar-item" data-cat="rivalry"    onclick="_activeCategory='rivalry';   _activeTag=''; loadGallery('','rivalry')">⚔️ Rivalry</div>
+      <div class="sidebar-item" data-cat="romance"    onclick="_activeCategory='romance';   _activeTag=''; loadGallery('','romance')">💕 Romance</div>
+      <div class="sidebar-item" data-cat=""           onclick="_activeCategory='';          _activeTag=''; loadGallery()">✨ All</div>
+      <div class="sidebar-item" data-cat="nsfw"       onclick="_activeCategory='nsfw';      _activeTag=''; loadGallery('', 'nsfw')">🔞 NSFW</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Tags</div>
+      <div id="tag-list"><div style="color:#bbb;font-size:12px">Loading…</div></div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="section-title">Gallery</div>
+    <div class="art-grid" id="art-grid">
+      <div class="gallery-loading"><div class="spinner"></div></div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="art-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<footer>
+  <a href="#">Terms of service</a>
+  <a href="#">Help &amp; Support</a>
+  <a href="#">Privacy policy</a>
+  <a href="#">Contact us</a>
+  <br><br>
+  <em>ArtGallery Inc. All rights reserved, 2026</em>
+</footer>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

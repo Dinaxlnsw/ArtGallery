@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build ArtGallery",
+      "type": "shell",
+      "command": "g++",
+      "args": [
+        "-std=c++17",
+        "-I${workspaceFolder}/include",
+        "-I${workspaceFolder}/include/asio/include",
+        "${workspaceFolder}/main.cpp",
+        "${workspaceFolder}/UserService.cpp",
+        "${workspaceFolder}/ArtworkService.cpp",
+        "${workspaceFolder}/TagService.cpp",
+        "-lws2_32",
+        "-o",
+        "${workspaceFolder}/app.exe"
+      ],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"],
+      "detail": "Windows build with MinGW"
+    }
+  ]
+}

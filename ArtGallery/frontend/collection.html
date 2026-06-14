@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Collections – ArtGallery</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">ArtGallery.</a>
+  <div class="header-search" style="visibility:hidden"></div>
+  <nav class="header-nav" id="header-nav"></nav>
+</header>
+
+<div style="max-width:1100px;margin:0 auto;padding:32px 24px">
+  <h1 style="font-family:Georgia,serif;font-style:italic;color:#a4233a;font-size:40px;margin-bottom:28px">
+    Collections
+  </h1>
+  <div class="collections-grid" id="collections-grid">
+    <div class="gallery-loading"><div class="spinner"></div></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="new-col-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal" style="max-width:420px">
+    <button class="modal-close" onclick="document.getElementById('new-col-modal').classList.remove('open')">✕</button>
+    <h3 style="font-size:20px;font-weight:700;margin-bottom:20px;color:#7d2e2e">New Collection</h3>
+    <div class="form-group">
+      <label>Title *</label>
+      <input id="col-title" type="text" placeholder="My Collection" maxlength="255">
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="col-desc" rows="3" placeholder="About this collection…"></textarea>
+    </div>
+    <div class="form-group" style="display:flex;align-items:center;gap:10px">
+      <input id="col-private" type="checkbox">
+      <label for="col-private" style="margin:0;cursor:pointer">🔒 Private collection</label>
+    </div>
+    <div id="col-error" style="color:#c0392b;font-size:13px;margin-bottom:10px;display:none"></div>
+    <button class="btn btn-primary btn-full" onclick="createCollection()">Create</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/js/app.js"></script>
+<div id="col-view-modal" class="modal-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box" style="max-width:900px;width:95vw">
+    <button class="modal-close" onclick="document.getElementById('col-view-modal').classList.remove('open')">✕</button>
+    <div class="modal-title" id="col-view-title"></div>
+    <div id="col-view-body" style="margin-top:16px"></div>
+  </div>
+</div>
+
+</body>
+</html>

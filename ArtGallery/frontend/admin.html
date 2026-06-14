@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin – ArtGallery</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">ArtGallery.</a>
+  <div class="header-search" style="visibility:hidden"></div>
+  <nav class="header-nav" id="header-nav"></nav>
+</header>
+
+<div class="admin-layout">
+  <h1 class="admin-title">⚙ Admin Panel</h1>
+
+  <div class="admin-tabs">
+    <button class="admin-tab active" data-tab="users"    onclick="showAdminTab('users')">👥 Users</button>
+    <button class="admin-tab"        data-tab="artworks" onclick="showAdminTab('artworks')">🎨 Artworks</button>
+  </div>
+
+  <div id="admin-content">
+    <div style="color:#aaa">Loading…</div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

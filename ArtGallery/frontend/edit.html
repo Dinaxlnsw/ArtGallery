@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Edit Artwork – ArtGallery</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="/">ArtGallery.</a>
+  <div class="header-search" style="visibility:hidden"></div>
+  <nav class="header-nav" id="header-nav"></nav>
+</header>
+
+<div class="upload-page">
+  <h2 style="font-family:Georgia,serif;font-style:italic;color:#a4233a;font-size:32px;text-align:center;margin-bottom:8px">Edit Artwork</h2>
+  <p style="text-align:center;color:#aaa;font-size:13px;margin-bottom:24px">Update your artwork details</p>
+
+  <form id="upload-form">
+    <div class="upload-drop" id="drop-zone">
+      <div class="upload-drop-icon">🖼️</div>
+      <div class="upload-drop-text">Click to replace image</div>
+      <div class="upload-drop-hint">PNG, JPG, GIF up to 10MB — leave empty to keep current</div>
+    </div>
+    <input type="file" id="file-input" accept="image/*" hidden>
+    <img id="img-preview" class="upload-preview" style="display:none" alt="preview">
+
+    <div class="form-group">
+      <label>Title *</label>
+      <input id="title" type="text" placeholder="My Amazing Artwork" maxlength="255" required>
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="description" placeholder="Tell about your work…" rows="4"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Category</label>
+      <div class="category-chips">
+        <div class="cat-chip" data-cat="family">👨‍👩‍👧 Family</div>
+        <div class="cat-chip" data-cat="friendship">🤝 Friendship</div>
+        <div class="cat-chip" data-cat="rivalry">⚔️ Rivalry</div>
+        <div class="cat-chip" data-cat="romance">💕 Romance</div>
+        <div class="cat-chip" data-cat="nsfw">🔞 NSFW</div>
+        <div class="cat-chip" data-cat="other">✨ Other</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Tags <span style="font-weight:400;color:#aaa">(comma separated)</span></label>
+      <input id="tags" type="text" placeholder="dark, fantasy, portrait">
+      <div id="tag-preview" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px"></div>
+    </div>
+
+    <div id="upload-error" style="color:#c0392b;font-size:13px;margin-bottom:10px;display:none"></div>
+
+    <div style="display:flex;gap:12px;margin-top:10px">
+      <button type="button" id="draft-btn" class="btn btn-secondary" style="flex:1">Save as Draft</button>
+      <button type="submit" class="btn btn-primary" style="flex:1">Save Changes</button>
+    </div>
+
+    <div style="text-align:center;margin-top:14px">
+      <a href="javascript:history.back()" style="color:#aaa;font-size:13px">← Cancel and go back</a>
+    </div>
+  </form>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>
